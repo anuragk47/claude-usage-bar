@@ -19,14 +19,15 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>ClaudeUsage.Program</StartupObject>
-    <!-- WPF0001: Window.ThemeMode (Windows 11 Fluent styles) is marked experimental. -->
-    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- WPF0001: Window.ThemeMode (Windows 11 Fluent styles) is marked experimental.
+         WFO0003: Windows Forms (only used for the tray icon) prefers its own DPI setting; WPF reads the manifest. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
-    <PackageReference Include="Velopack" Version="0.0.*" />
+    <PackageReference Include="Velopack" Version="1.*" />
   </ItemGroup>
 
   <ItemGroup>

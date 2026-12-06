@@ -4,7 +4,7 @@
 
 <p align="center"><b>See how much of your Claude limit you've used — right in your Mac's menu bar.</b></p>
 
-<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage.dmg"><b>⬇︎ Download for macOS</b></a> · free · open source · macOS 13+</p>
+<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage.dmg"><b>⬇︎ Download for macOS</b></a> · <a href="#windows-11"><b>Windows 11</b></a> · free · open source</p>
 
 No more opening Claude → Settings → Usage every time. A small gauge sits next to your clock and fills up as you use your 5-hour session. Click it to see your session and weekly limits, and when they reset.
 
@@ -38,6 +38,7 @@ No more opening Claude → Settings → Usage every time. A small gauge sits nex
 7. [Uninstalling](#7-uninstalling)
 8. [Troubleshooting](#8-troubleshooting)
 9. [Privacy](#9-privacy)
+10. [Windows 11](#windows-11)
 
 ---
 
@@ -324,6 +325,56 @@ claude.ai sessions last for weeks but do eventually end. Connect again with **Si
 
 ---
 
+## Windows 11
+
+The same gauge, in the Windows notification area next to the clock. Click it for a Windows 11-style panel with your session and weekly limits; right-click for options.
+
+<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><b>⬇︎ Download ClaudeUsage-Setup.exe</b></a> · Windows 11 · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup-arm64.exe">ARM PCs</a></p>
+
+### Install
+
+1. Download **ClaudeUsage-Setup.exe** above and open it. It installs for your account only, so it doesn't ask for an administrator password.
+2. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The app isn't code-signed yet, so Windows doesn't recognise it; you only need to do this once.
+3. Claude Usage starts and opens its panel. Choose how to connect (the same options as on Mac):
+   - **Sign in with claude.ai** *(recommended)*: sign in as you normally do. If "Continue with Google" doesn't open, use your email.
+   - **Use Claude Code's sign-in**: for people who use Claude Code on this PC every day.
+   - **Paste a session key**: the advanced fallback, same as on Mac.
+
+### Keep the icon visible
+
+Windows 11 hides new tray icons under the **^** arrow. To keep the gauge next to the clock: **Settings → Personalization → Taskbar → Other system tray icons**, and turn on **Claude Usage**. (Or drag the icon from the ^ panel onto the taskbar.)
+
+### Using it
+
+- **The icon** fills as you use your 5-hour session: amber from 75%, red from 90%. Hover for the exact numbers and reset time.
+- **Click** for the panel: current session and this week, each with a bar and reset time, plus Refresh and Settings.
+- **Right-click** for the menu: refresh, open usage on claude.ai, tray icon style, start with Windows, settings, quit.
+- **Icon styles:** Gauge (default), Gauge with number, or Number. The number is small at 100% display scaling.
+- **Notifications** near the limit (off, at 90%, or at 75% and 90%) — change in Settings.
+
+It checks every 2 minutes, every minute from 75%, and every 30 seconds from 90%. When you're away it slows down, and it stops while your PC is locked, asleep or offline.
+
+### Updating and uninstalling
+
+- Updates download in the background from this repo's releases. Right-click → **Restart to update** when it says one is ready, or it installs next time you quit.
+- To uninstall: **Settings → Apps → Installed apps → Claude Usage → Uninstall**. Its settings and claude.ai sign-in are in `%LOCALAPPDATA%\ClaudeUsageData`; delete that folder too if you want them gone.
+
+### Troubleshooting
+
+<details>
+<summary><b>"Continue with Google" doesn't work in the sign-in window</b></summary>
+
+Google sometimes refuses sign-in inside apps. Sign in with your email instead, or use **Paste a session key**.
+</details>
+
+<details>
+<summary><b>Something isn't working</b></summary>
+
+Right-click → **Settings… → Open log folder** and attach `claude-usage.log` to an issue.
+</details>
+
+---
+
 ## For developers
 
 A native AppKit + SwiftUI menu bar app (`NSStatusItem` with an `NSMenu`), no dependencies and no Xcode project — `swiftc` compiles `Sources/*.swift` and the bundle is ad-hoc signed.
@@ -339,7 +390,9 @@ A native AppKit + SwiftUI menu bar app (`NSStatusItem` with an `NSMenu`), no dep
 | `.github/workflows/release.yml` | On a `v*` tag, builds the .dmg on GitHub's Macs and attaches it to a Release |
 | `Resources/` | App icon: `AppIcon.icns` (used by the app), `AppIcon.png` (1024 px master) and `AppIcon-source.html` (its editable source); `dmg-background.png` / `@2x` (the .dmg window, source in `dmg-background.html`) |
 
-To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and attaches it to the release within a few minutes.
+The Windows app lives in [`windows/`](windows): a WPF tray app on .NET 10 (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds both installers with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
+
+To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and the Windows installers and attaches them to the release within a few minutes.
 
 Issues and pull requests are welcome.
 

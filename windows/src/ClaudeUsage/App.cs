@@ -17,7 +17,7 @@ static class Program
     {
         // Installer hooks first: on uninstall, stop starting with Windows.
         VelopackApp.Build()
-            .WithBeforeUninstallFastCallback(_ => StartupRegistration.Set(false))
+            .OnBeforeUninstallFastCallback(_ => StartupRegistration.Set(false))
             .Run();
 
         using var mutex = new Mutex(true, @"Local\ClaudeUsage.Tray", out var first);
