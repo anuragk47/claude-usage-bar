@@ -120,32 +120,48 @@ static class IconRenderer
     }
 
     /// <summary>
-    /// Wraps the bitmap in a one-image .ico (PNG inside) and loads it, which keeps the alpha channel
-    /// exactly and leaves no icon handle to clean up.
+    /// Wraps the bitmap in a one-image .ico (classic 32-bit BGRA with alpha, the format every part of
+    /// Windows reads) and loads it. Keeps the alpha channel exactly and leaves no icon handle to clean up.
     /// </summary>
     static Icon ToIcon(Bitmap bmp)
     {
-        using var png = new MemoryStream();
-        bmp.Save(png, ImageFormat.Png);
-        var data = png.ToArray();
+        int w = bmp.Width, h = bmp.Height;
+        var data = bmp.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        var pixels = new byte[w * h * 4];
+        try
+        {
+            for (int y = 0; y < h; y++)
+                System.Runtime.InteropServices.Marshal.Copy(data.Scan0 + y * data.Stride, pixels, y * w * 4, w * 4);
+        }
+        finally
+        {
+            bmp.UnlockBits(data);
+        }
+
+        int maskStride = ((w + 31) / 32) * 4;           // 1 bit per pixel, rows padded to 4 bytes
+        int imageSize = 40 + pixels.Length + maskStride * h;
 
         var ico = new MemoryStream();
-        using (var w = new BinaryWriter(ico, System.Text.Encoding.UTF8, leaveOpen: true))
+        using (var wr = new BinaryWriter(ico, System.Text.Encoding.UTF8, leaveOpen: true))
         {
-            w.Write((short)0); // reserved
-            w.Write((short)1); // type: icon
-            w.Write((short)1); // one image
-            w.Write((byte)(bmp.Width >= 256 ? 0 : bmp.Width));
-            w.Write((byte)(bmp.Height >= 256 ? 0 : bmp.Height));
-            w.Write((byte)0);  // no palette
-            w.Write((byte)0);  // reserved
-            w.Write((short)1); // colour planes
-            w.Write((short)32); // bits per pixel
-            w.Write(data.Length);
-            w.Write(6 + 16);   // image data offset
-            w.Write(data);
+            // ICONDIR
+            wr.Write((short)0); wr.Write((short)1); wr.Write((short)1);
+            // ICONDIRENTRY
+            wr.Write((byte)(w >= 256 ? 0 : w)); wr.Write((byte)(h >= 256 ? 0 : h));
+            wr.Write((byte)0); wr.Write((byte)0);
+            wr.Write((short)1); wr.Write((short)32);
+            wr.Write(imageSize); wr.Write(6 + 16);
+            // BITMAPINFOHEADER (height counts the colour rows and the mask rows)
+            wr.Write(40); wr.Write(w); wr.Write(h * 2);
+            wr.Write((short)1); wr.Write((short)32);
+            wr.Write(0); wr.Write(pixels.Length + maskStride * h);
+            wr.Write(0); wr.Write(0); wr.Write(0); wr.Write(0);
+            // Colour rows, bottom-up, BGRA (LockBits already gives BGRA byte order)
+            for (int y = h - 1; y >= 0; y--) wr.Write(pixels, y * w * 4, w * 4);
+            // AND mask: all zero, the alpha channel decides transparency
+            wr.Write(new byte[maskStride * h]);
         }
         ico.Position = 0;
-        return new Icon(ico, bmp.Width, bmp.Height);
+        return new Icon(ico, w, h);
     }
 }

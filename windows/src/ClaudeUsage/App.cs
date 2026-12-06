@@ -218,11 +218,20 @@ public sealed class App : Application
         }
         signIn = new SignInWindow();
         Usage.SignInWindowOpen = true;
-        signIn.SignedIn += () => Usage.UseClaudeAi();
+        var succeeded = false;
+        signIn.SignedIn += () =>
+        {
+            succeeded = true;
+            Usage.UseClaudeAi();
+        };
         signIn.Closed += (_, _) =>
         {
             signIn = null;
             Usage.SignInWindowOpen = false;
+            if (!succeeded) return;
+            // Show the numbers arriving; fetch again if the first try ran while the window was still open.
+            if (Usage.IsLoading && !Usage.IsRefreshing) Usage.RefreshNow();
+            Dispatcher.InvokeAsync(ShowFlyout, DispatcherPriority.ApplicationIdle);
         };
         signIn.Show();
         signIn.Activate();
