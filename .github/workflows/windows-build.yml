@@ -1,0 +1,31 @@
+# Test build of the Windows app, for work on the windows-app branch (or run by hand from Actions).
+# Releases are built by release.yml; this only keeps the installers as a build artifact.
+name: Windows build
+
+on:
+  push:
+    branches: [windows-app]
+    paths:
+      - "windows/**"
+      - ".github/workflows/windows-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build and pack
+        shell: pwsh
+        run: ./windows/build.ps1 -Version "0.0.${{ github.run_number }}"
+
+      - name: Keep the installers as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeUsage-windows
+          path: windows/dist/*

@@ -1,10 +1,11 @@
-# Builds the .dmg on GitHub's Macs and attaches it to a GitHub Release.
+# Builds the Mac .dmg and the Windows installers and attaches them to a GitHub Release.
 #
 # To publish a release, either:
 #   - on GitHub: Releases → Draft a new release → new tag like v1.0.0 → Publish release, or
 #   - from git:  git tag v1.0.0 && git push origin v1.0.0
-# The .dmg is built on GitHub's Macs and attached to that release a few minutes later.
-# Running it by hand from the Actions tab only keeps the .dmg as a build artifact.
+# The .dmg is built on GitHub's Macs and the Windows installers on GitHub's Windows machines,
+# and attached to that release a few minutes later.
+# Running it by hand from the Actions tab only keeps them as build artifacts.
 name: Release
 
 on:
@@ -45,8 +46,42 @@ jobs:
           tag_name: ${{ github.ref_name }}
           generate_release_notes: ${{ github.event_name != 'release' }}
           body: |
-            **Download `ClaudeUsage.dmg` below**, open it and drag Claude Usage to Applications.
-
+            **Mac:** download `ClaudeUsage.dmg` below, open it and drag Claude Usage to Applications.
             The first time you open it, macOS will say it can't verify the app. Go to
             **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+            **Windows 11:** download `ClaudeUsage-Setup.exe` below (`ClaudeUsage-Setup-arm64.exe` on ARM PCs)
+            and run it. If Windows says it protected your PC, click **More info → Run anyway**.
+
             You only need to do this once. Full guide: [README](https://github.com/${{ github.repository }}#readme)
+
+  windows:
+    # Waits for the Mac job so the two never race to create the same release.
+    needs: dmg
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build the Windows installers
+        shell: pwsh
+        run: |
+          $v = "$env:GITHUB_REF_NAME"
+          if ($v -like "v*") { $v = $v.Substring(1) } else { $v = "0.0.$env:GITHUB_RUN_NUMBER" }
+          ./windows/build.ps1 -Version $v
+
+      - name: Keep the installers as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeUsage-windows
+          path: windows/dist/*
+
+      - name: Attach them to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: windows/dist/*
+          tag_name: ${{ github.ref_name }}
