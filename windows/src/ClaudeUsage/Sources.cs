@@ -16,6 +16,40 @@ interface IUsageSource
     Task<FetchResult> FetchAsync(CancellationToken ct);
 }
 
+/// <summary>Sample numbers for screenshots and automated QA (CLAUDE_USAGE_DEMO="session,weekly").</summary>
+sealed class DemoSource : IUsageSource
+{
+    readonly double session, weekly;
+
+    DemoSource(double session, double weekly)
+    {
+        this.session = session;
+        this.weekly = weekly;
+    }
+
+    public static DemoSource? FromEnvironment()
+    {
+        var value = Environment.GetEnvironmentVariable("CLAUDE_USAGE_DEMO");
+        if (string.IsNullOrWhiteSpace(value)) return null;
+        var parts = value.Split(',');
+        double Read(int i, double fallback) =>
+            parts.Length > i && double.TryParse(parts[i], System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : fallback;
+        return new DemoSource(Read(0, 78), Read(1, 34));
+    }
+
+    public Task<FetchResult> FetchAsync(CancellationToken ct)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var windows = new List<UsageWindow>
+        {
+            new(UsageSnapshot.SessionId, "Current session", session, now.AddMinutes(108)),
+            new(UsageSnapshot.WeeklyId, "This week", weekly, now.Date.AddDays(3).AddHours(4)),
+        };
+        return Task.FromResult<FetchResult>(new FetchResult.Success(new UsageSnapshot(windows, "Demo account", now)));
+    }
+}
+
 /// <summary>Claude Code's saved sign-in, sent to Anthropic's usage endpoint.</summary>
 sealed class ClaudeCodeSource : IUsageSource
 {

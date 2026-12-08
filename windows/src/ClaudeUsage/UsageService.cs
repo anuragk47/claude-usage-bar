@@ -62,8 +62,14 @@ sealed class UsageService
     public bool IsRefreshing => running is { IsCompleted: false };
     public bool SignInWindowOpen { get; set; }
 
-    public SourceKind Source => settings.Source;
-    public bool NeedsSetup => settings.Source == SourceKind.None;
+    /// <summary>
+    /// Sample numbers instead of a real account, for screenshots and automated QA:
+    /// CLAUDE_USAGE_DEMO="78,34" (session %, weekly %). Never set in normal use.
+    /// </summary>
+    readonly DemoSource? demo = DemoSource.FromEnvironment();
+
+    public SourceKind Source => demo is not null ? SourceKind.ClaudeAi : settings.Source;
+    public bool NeedsSetup => demo is null && settings.Source == SourceKind.None;
     public bool IsLoading => !NeedsSetup && Snapshot is null;
     public bool IsStale => Problem is Problem.Expired || (LastSuccess is { } t && DateTimeOffset.UtcNow - t > StaleAfter);
     public bool IsOffline => offline;
@@ -185,7 +191,7 @@ sealed class UsageService
     {
         var source = settings.Source;
         var gen = generation;
-        IUsageSource impl = source == SourceKind.ClaudeCode ? claudeCode : Web;
+        IUsageSource impl = demo is not null ? demo : source == SourceKind.ClaudeCode ? claudeCode : Web;
         LastAttempt = DateTimeOffset.UtcNow;
         FetchResult result;
         try

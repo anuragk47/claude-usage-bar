@@ -1,0 +1,49 @@
+# Automated look-over of the Windows app on GitHub's Windows machines: tray icon renders plus
+# screenshots of the flyout, menu and Settings in light and dark mode with sample numbers.
+# The screenshots and log are pushed to the `qa-screens` branch so they can be viewed without signing in.
+name: Windows QA
+
+on:
+  push:
+    branches: [windows-app]
+    paths:
+      - "windows/**"
+      - ".github/workflows/windows-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build the app
+        run: dotnet publish windows/src/ClaudeUsage/ClaudeUsage.csproj -c Release -r win-x64 --self-contained true -o qa-app
+
+      - name: Run it and take screenshots
+        shell: pwsh
+        run: ./windows/qa/run-qa.ps1 -App qa-app/ClaudeUsage.exe -Out qa-out
+
+      - name: Publish the screenshots to the qa-screens branch
+        shell: pwsh
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          Set-Location qa-out
+          git init -q -b qa-screens
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "QA screenshots for ${{ github.sha }}"
+          git push -q -f "https://x-access-token:$env:TOKEN@github.com/${{ github.repository }}.git" qa-screens
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-screens
+          path: qa-out

@@ -33,16 +33,20 @@ static class IconRenderer
 
     public static Icon Render(IconState s)
     {
-        using var bmp = new Bitmap(s.Size, s.Size, PixelFormat.Format32bppArgb);
-        using (var g = Graphics.FromImage(bmp))
-        {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            g.TextRenderingHint = TextRenderingHint.AntiAlias;
-            g.Clear(Color.Transparent);
-            Draw(g, s);
-        }
+        using var bmp = RenderBitmap(s);
         return ToIcon(bmp);
+    }
+
+    public static Bitmap RenderBitmap(IconState s)
+    {
+        var bmp = new Bitmap(s.Size, s.Size, PixelFormat.Format32bppArgb);
+        using var g = Graphics.FromImage(bmp);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+        g.TextRenderingHint = TextRenderingHint.AntiAlias;
+        g.Clear(Color.Transparent);
+        Draw(g, s);
+        return bmp;
     }
 
     static void Draw(Graphics g, IconState s)

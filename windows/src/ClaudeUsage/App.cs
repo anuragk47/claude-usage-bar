@@ -20,6 +20,14 @@ static class Program
             .OnBeforeUninstallFastCallback(_ => StartupRegistration.Set(false))
             .Run();
 
+        // QA: write every tray icon variant as PNG files and exit (used by the qa workflow).
+        var renderAt = Array.IndexOf(args, "--render-icons");
+        if (renderAt >= 0 && renderAt + 1 < args.Length)
+        {
+            IconSheet.Write(args[renderAt + 1]);
+            return;
+        }
+
         using var mutex = new Mutex(true, @"Local\ClaudeUsage.Tray", out var first);
         using var showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\ClaudeUsage.Show");
         if (!first)
@@ -29,7 +37,7 @@ static class Program
             return;
         }
 
-        var app = new App(startedByWindows: args.Contains("--startup"));
+        var app = new App(startedByWindows: args.Contains("--startup"), args);
         var waiter = new Thread(() =>
         {
             while (showSignal.WaitOne())
@@ -46,6 +54,7 @@ public sealed class App : Application
     public static App Instance { get; private set; } = null!;
 
     readonly bool startedByWindows;
+    readonly string[] args;
     readonly DispatcherTimer trayTimer = new() { Interval = TimeSpan.FromSeconds(30) };
     TrayIcon? tray;
     FlyoutWindow? flyout;
@@ -58,9 +67,10 @@ public sealed class App : Application
     internal UsageService Usage { get; private set; } = null!;
     internal Updater Updater { get; private set; } = null!;
 
-    public App(bool startedByWindows)
+    public App(bool startedByWindows, string[] args)
     {
         this.startedByWindows = startedByWindows;
+        this.args = args;
         Instance = this;
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
     }
@@ -107,6 +117,20 @@ public sealed class App : Application
         // Opened by hand and not connected yet: show the connect screen.
         if (!startedByWindows && Usage.NeedsSetup)
             Dispatcher.InvokeAsync(ShowFlyout, DispatcherPriority.ApplicationIdle);
+
+        // QA: open a window on start so the qa workflow can take a screenshot.
+        if (args.Contains("--show-flyout") || args.Contains("--show-menu") || args.Contains("--show-settings"))
+        {
+            var qa = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            qa.Tick += (_, _) =>
+            {
+                qa.Stop();
+                if (args.Contains("--show-flyout")) ShowFlyout();
+                if (args.Contains("--show-menu")) ShowMenu();
+                if (args.Contains("--show-settings")) OpenSettings();
+            };
+            qa.Start();
+        }
     }
 
     // ---- Tray icon ----
