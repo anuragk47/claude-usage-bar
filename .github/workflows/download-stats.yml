@@ -13,9 +13,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-  push:   # temporary: first run from the windows-app branch
-    branches: [windows-app]
-    paths: [".github/workflows/download-stats.yml"]
 
 permissions:
   contents: write
