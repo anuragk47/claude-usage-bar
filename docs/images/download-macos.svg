@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Download for macOS">
+  <title>Download for macOS</title>
+  <rect x="0.5" y="0.5" width="299" height="63" rx="14" fill="#1C1C1E" stroke="rgba(255,255,255,0.18)"/>
+  <g transform="translate(22 14)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="18" r="16" stroke-opacity="0.45"/>
+    <path d="M18 9v15M11.5 18.5 18 25l6.5-6.5"/>
+  </g>
+  <text x="76" y="27" fill="#FFFFFF" fill-opacity="0.82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Download for</text>
+  <text x="76" y="48" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">macOS</text>
+</svg>

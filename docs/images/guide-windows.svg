@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="44" viewBox="0 0 210 44" role="img" aria-label="Windows guide">
+  <title>Windows guide</title>
+  <rect x="0.5" y="0.5" width="209" height="43" rx="22" fill="#F2F2F2" stroke="#D0D0D0"/>
+  <g transform="translate(22 13)" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2.5h6.5a3 3 0 0 1 3 3V18a2.4 2.4 0 0 0-2.4-2.4H2z"/>
+    <path d="M21 2.5h-6.5a3 3 0 0 0-3 3V18a2.4 2.4 0 0 1 2.4-2.4H21z"/>
+  </g>
+  <text x="56" y="28" fill="#1C1C1E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Windows guide</text>
+</svg>

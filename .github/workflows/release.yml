@@ -53,7 +53,7 @@ jobs:
             **Windows 11:** download `ClaudeUsage-Setup.exe` below (`ClaudeUsage-Setup-arm64.exe` on ARM PCs)
             and run it. If Windows says it protected your PC, click **More info → Run anyway**.
 
-            You only need to do this once. Full guide: [README](https://github.com/${{ github.repository }}#readme)
+            You only need to do this once. Full guides: [macOS](https://github.com/${{ github.repository }}/blob/main/docs/guide-macos.md) · [Windows](https://github.com/${{ github.repository }}/blob/main/docs/guide-windows.md)
 
   windows:
     # Waits for the Mac job so the two never race to create the same release.

@@ -24,8 +24,17 @@ jobs:
         shell: pwsh
         run: ./windows/build.ps1 -Version "0.0.${{ github.run_number }}"
 
-      - name: Keep the installers as a build artifact
+      # Just the installer, for testing: a small download instead of every file.
+      - name: Keep the installer as a build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ClaudeUsage-windows
+          name: ClaudeUsage-Setup
+          path: windows/dist/ClaudeUsage-Setup.exe
+          compression-level: 0
+
+      - name: Keep everything else (ARM installer, update feed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeUsage-windows-all
           path: windows/dist/*
+          compression-level: 0
