@@ -177,7 +177,7 @@ public sealed class App : Application
     void OnConnected()
     {
         // Start with Windows is turned on after the first successful sign-in, unless the person chose already.
-        if (!Settings.StartupChoiceMade)
+        if (!Settings.StartupChoiceMade && !Usage.IsDemo)
         {
             StartupRegistration.Set(true);
             Settings.StartupChoiceMade = true;

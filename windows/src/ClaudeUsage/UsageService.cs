@@ -68,6 +68,7 @@ sealed class UsageService
     /// </summary>
     readonly DemoSource? demo = DemoSource.FromEnvironment();
 
+    public bool IsDemo => demo is not null;
     public SourceKind Source => demo is not null ? SourceKind.ClaudeAi : settings.Source;
     public bool NeedsSetup => demo is null && settings.Source == SourceKind.None;
     public bool IsLoading => !NeedsSetup && Snapshot is null;

@@ -12,6 +12,8 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        // Never taller than the screen (laptops at 150% scaling have little height); scroll instead.
+        MaxHeight = SystemParameters.WorkArea.Height - 24;
         app.Usage.Changed += RenderAccount;
         Closed += (_, _) => app.Usage.Changed -= RenderAccount;
         Load();

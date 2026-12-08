@@ -20,6 +20,7 @@
         </Style>
     </Window.Resources>
 
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="24,12,24,24">
         <TextBlock Text="Account" Style="{StaticResource SectionTitle}" Margin="0,4,0,8" />
         <Border Style="{StaticResource SettingsCard}">
@@ -79,4 +80,5 @@
             <Hyperlink Click="OpenGitHub_Click">GitHub</Hyperlink>
         </TextBlock>
     </StackPanel>
+    </ScrollViewer>
 </Window>
