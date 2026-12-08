@@ -1,0 +1,48 @@
+# Keeps the README's "downloads" badge current.
+#
+# Counts downloads of the installers only (ClaudeUsage.dmg and ClaudeUsage-Setup*.exe) across all
+# releases. GitHub's own total would also count the Windows update feed, which every installed copy
+# fetches when it checks for updates, so it would grow with every check rather than every download.
+#
+# Writes a small JSON file to the `badges` branch; the badge in the README reads it through shields.io.
+name: Download stats
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:   # temporary: first run from the windows-app branch
+    branches: [windows-app]
+    paths: [".github/workflows/download-stats.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count installer downloads and publish the badge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          total=$(gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" \
+            --jq '[.[].assets[] | select(.name == "ClaudeUsage.dmg" or (.name | test("^ClaudeUsage-Setup.*\\.exe$"))) | .download_count] | add // 0' \
+            | awk '{ s += $1 } END { print s + 0 }')
+          if [ "$total" -ge 1000 ]; then
+            label=$(awk -v n="$total" 'BEGIN { printf "%.1fk", n / 1000 }')
+          else
+            label="$total"
+          fi
+          echo "Installer downloads: $total"
+
+          mkdir badge && cd badge
+          git init -q -b badges
+          printf '{"schemaVersion":1,"label":"downloads","message":"%s","color":"B85A3A"}\n' "$label" > downloads.json
+          git add downloads.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Download count: $total"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" badges

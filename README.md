@@ -12,6 +12,8 @@
 
 <p align="center"><sub>Free · open source · macOS 13+ (Apple Silicon and Intel) · Windows 11 (<a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup-arm64.exe">ARM PCs</a>) · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest">all downloads</a></sub></p>
 
+<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fanuragk47%2Fclaude-usage-bar%2Fbadges%2Fdownloads.json&amp;style=flat-square" alt="Downloads"></a></p>
+
 No more opening Claude → Settings → Usage every time. A small gauge sits next to your clock — in the Mac menu bar or the Windows taskbar — and fills up as you use your 5-hour session. Click it to see your session and weekly limits, and when they reset.
 
 <p align="center"><img src="docs/images/menu-bar.png" width="520" alt="Claude Usage Bar in the macOS menu bar, showing 58% · 75%"></p>
@@ -631,6 +633,7 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 | `scripts/make-dmg.sh` | Builds a universal (Apple Silicon + Intel) app and `dist/ClaudeUsage.dmg` |
 | `scripts/dmg-settings.py` | Layout of the .dmg window for [dmgbuild](https://dmgbuild.readthedocs.io): size, icon positions, background |
 | `.github/workflows/release.yml` | On a `v*` tag, builds the .dmg on GitHub's Macs and the Windows installers on GitHub's Windows machines, and attaches them to a Release |
+| `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) for the README badge and writes them to the `badges` branch |
 | `Resources/` | App icon: `AppIcon.icns` (used by the app), `AppIcon.png` (1024 px master) and `AppIcon-source.html` (its editable source); `dmg-background.png` / `@2x` (the .dmg window, source in `dmg-background.html`) |
 
 **Windows:** the app lives in [`windows/`](windows): a WPF tray app on .NET 10 (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds both installers with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
