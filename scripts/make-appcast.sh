@@ -25,7 +25,7 @@ case "$PUBLIC_KEY" in
   ""|REPLACE_*) fail "Info.plist has no SUPublicEDKey yet. Put the public key from generate_keys there." ;;
 esac
 
-SPARKLE_DIR="$(scripts/fetch-sparkle.sh)"
+SPARKLE_DIR="$(scripts/fetch-sparkle.sh)" || exit 1
 SIGNATURE="$(printf '%s' "$SPARKLE_PRIVATE_KEY" | "$SPARKLE_DIR/bin/sign_update" --ed-key-file - -p "$DMG")"
 LENGTH="$(stat -f%z "$DMG" 2>/dev/null || stat -c%s "$DMG")"
 

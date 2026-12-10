@@ -18,7 +18,7 @@ if [ ! -d "$DIR/Sparkle.framework" ]; then
   mkdir -p .build
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
-  echo "Downloading Sparkle $SPARKLE_VERSION…" >&2
+  echo "Downloading Sparkle ${SPARKLE_VERSION}…" >&2
   curl -fsSL -o "$TMP/sparkle.tar.xz" \
     "https://github.com/sparkle-project/Sparkle/releases/download/$SPARKLE_VERSION/Sparkle-$SPARKLE_VERSION.tar.xz"
   echo "$SPARKLE_SHA256  $TMP/sparkle.tar.xz" | shasum -a 256 -c - >/dev/null \

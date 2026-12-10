@@ -13,7 +13,7 @@ VERSION="${VERSION#v}"
 # Not a version tag (a test build from a branch): use 0.0.<run number>, like the Windows build.
 [[ "$VERSION" =~ ^[0-9] ]] || VERSION="0.0.${GITHUB_RUN_NUMBER:-0}"
 NAME="Claude Usage"
-SPARKLE_DIR="$(scripts/fetch-sparkle.sh)"
+SPARKLE_DIR="$(scripts/fetch-sparkle.sh)" || exit 1
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 APP="$WORK/$NAME.app"

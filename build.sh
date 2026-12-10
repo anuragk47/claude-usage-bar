@@ -16,7 +16,7 @@ fi
 
 # Build in a temporary folder, so no extra copy of the app is left lying around
 # for Launchpad and Spotlight to pick up.
-SPARKLE_DIR="$(scripts/fetch-sparkle.sh)"  # the auto-update framework, downloaded once into .build/
+SPARKLE_DIR="$(scripts/fetch-sparkle.sh)" || exit 1  # the auto-update framework, downloaded once into .build/
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 APP="$WORK/$NAME.app"
