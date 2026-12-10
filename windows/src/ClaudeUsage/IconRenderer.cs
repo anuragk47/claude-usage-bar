@@ -66,10 +66,16 @@ static class IconRenderer
 
         if (s.SignedOut)
         {
-            DrawArc(g, 10 * k, 14 * k, 7 * k, 3 * k, 100, track);
-            using var dot = new SolidBrush(Color.FromArgb(alpha, ink));
-            float d = Math.Max(4 * k, 3);
-            g.FillEllipse(dot, s.Size - d - 0.5f, s.Size - d - 0.5f, d, d);
+            // Not connected: the gauge drawn as an empty outline, like an empty tank.
+            float w = Math.Max(1.2f * k, 1f);
+            using var pen = new Pen(Color.FromArgb(alpha, ink), w) { LineJoin = LineJoin.Round };
+            using var band = new GraphicsPath();
+            float cx = 10 * k, cy = 14 * k, outer = 8.4f * k, inner = 5.6f * k;
+            band.AddArc(cx - outer, cy - outer, 2 * outer, 2 * outer, 180, 180);
+            band.AddLine(cx + outer, cy, cx + inner, cy);
+            band.AddArc(cx - inner, cy - inner, 2 * inner, 2 * inner, 0, -180);
+            band.CloseFigure();
+            g.DrawPath(pen, band);
             return;
         }
 
