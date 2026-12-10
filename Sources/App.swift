@@ -45,6 +45,7 @@ enum Level {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let store = UsageStore()
+    let updater = Updater()
     private var statusItem: NSStatusItem!
     private let menu = NSMenu()
     private var usageView: NSHostingView<AnyView>!
@@ -76,6 +77,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 if self.builtForSetup != (self.store.source == nil) || self.builtExpired != self.store.claudeCodeExpired
                     || self.builtWithData != !self.store.windows.isEmpty { self.rebuildMenu() }
             }
+            .store(in: &bag)
+        // A background check found an update: the open menu (if any) gets the "Update to …" item.
+        updater.$availableVersion
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.rebuildMenu() }
             .store(in: &bag)
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)
@@ -197,6 +204,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(.separator())
 
+        if let version = updater.availableVersion {
+            option("Update to \(version)…",
+                   detail: "A new version of Claude Usage is ready. Your settings and sign-in are kept.",
+                   #selector(checkForUpdates))
+            menu.addItem(.separator())
+        }
+
         add("Open Claude", #selector(openClaude))
         add("Usage Settings", #selector(openUsageSettings))
         add("Plans & Billing", #selector(openBilling))
@@ -211,6 +225,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             UserDefaults.standard.bool(forKey: Prefs.alerts) ? .on : .off
         add("Open at Login", #selector(toggleOpenAtLogin), to: sub).state =
             SMAppService.mainApp.status == .enabled ? .on : .off
+        if updater.isEnabled {
+            add("Check for Updates Automatically", #selector(toggleAutomaticUpdateChecks), to: sub).state =
+                updater.automaticallyChecks ? .on : .off
+        }
         if !setup {
             sub.addItem(.separator())
             add("Disconnect Account", #selector(disconnect), to: sub)
@@ -218,6 +236,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         options.submenu = sub
         menu.addItem(options)
         menu.addItem(.separator())
+        if updater.isEnabled {
+            add("Check for Updates…", #selector(checkForUpdates)).isEnabled = updater.canCheckForUpdates
+        }
         add("Quit Claude Usage", #selector(quit), key: "q")
     }
 
@@ -260,6 +281,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     @objc private func disconnect() { store.signOut() }
     @objc private func quit() { NSApp.terminate(nil) }
+    @objc private func checkForUpdates() {
+        // Let the menu finish closing before Sparkle's window appears.
+        DispatchQueue.main.async { [weak self] in self?.updater.checkForUpdates() }
+    }
+    @objc private func toggleAutomaticUpdateChecks() { updater.automaticallyChecks.toggle() }
 
     @objc private func openClaude() {
         if let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop") {
