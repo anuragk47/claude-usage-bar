@@ -32,7 +32,7 @@
         </Style>
     </Window.Resources>
 
-    <Border x:Name="Root" Padding="0,4">
+    <Border x:Name="Root" Padding="0,4" Background="{DynamicResource PanelTint}">
         <StackPanel>
             <Button Style="{StaticResource MenuRow}" Click="Refresh_Click">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28" /><ColumnDefinition /></Grid.ColumnDefinitions>

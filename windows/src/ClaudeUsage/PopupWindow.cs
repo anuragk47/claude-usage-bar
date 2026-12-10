@@ -69,7 +69,14 @@ public class PopupWindow : Window
         };
         theme.Changed += ApplyBackdrop;
         // Content changed height while open (new state, banner): keep the bottom edge where it was.
-        SizeChanged += (_, _) => { if (IsVisible) Place(); };
+        // Keep the popup anchored as its height changes (a banner appears, a new state) and when it
+        // lands on a screen with different scaling. The size comes from WPF's own layout, not from
+        // the window rectangle, which can still hold the old size at this moment.
+        SizeChanged += (_, e) => { if (IsVisible) Place(e.NewSize); };
+        DpiChanged += (_, _) =>
+        {
+            if (IsVisible) Dispatcher.InvokeAsync(() => Place(null), DispatcherPriority.Loaded);
+        };
 
         // If Windows didn't hand us the foreground, we'd never get "deactivated" and the popup
         // would stay open; try again shortly after opening.
@@ -128,7 +135,7 @@ public class PopupWindow : Window
         }
         UpdateLayout();
         placer = place;
-        Place();
+        Place(null);
         Activate();
         Native.SetForegroundWindow(hwnd);
         Focus();
@@ -136,10 +143,15 @@ public class PopupWindow : Window
         PlayOpenAnimation();
     }
 
-    void Place()
+    /// <summary>Moves the window so its edges land where <see cref="placer"/> says, in physical pixels.</summary>
+    void Place(Size? size)
     {
-        if (placer is null || hwnd == IntPtr.Zero || !Native.GetWindowRect(hwnd, out var r)) return;
-        var (x, y) = placer(r.Width, r.Height);
+        if (placer is null || hwnd == IntPtr.Zero) return;
+        var dpi = VisualTreeHelper.GetDpi(this);
+        var w = (int)Math.Round((size?.Width ?? ActualWidth) * dpi.DpiScaleX);
+        var h = (int)Math.Round((size?.Height ?? ActualHeight) * dpi.DpiScaleY);
+        if (w <= 0 || h <= 0) return;
+        var (x, y) = placer(w, h);
         Native.MoveWindow(hwnd, x, y);
     }
 

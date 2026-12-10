@@ -84,7 +84,9 @@ sealed class Theme
             Set("PanelFallback", Hex("#2C2C2C"));
             Set("CardBackground", Hex("#0FFFFFFF"));
             Set("CardStroke", Hex("#0FFFFFFF"));
-            Set("FooterBackground", Hex("#38000000"));
+            Set("PanelTint", Hex("#8C202020"));
+            Set("SubtleFill", Hex("#0FFFFFFF"));
+            Set("FooterBackground", Hex("#33000000"));
             Set("FooterStroke", Hex("#0FFFFFFF"));
             Set("TrackBrush", Hex("#2EFFFFFF"));
             Set("ButtonBackground", Hex("#0FFFFFFF"));
@@ -112,7 +114,9 @@ sealed class Theme
             Set("PanelFallback", Hex("#F3F3F3"));
             Set("CardBackground", Hex("#9EFFFFFF"));
             Set("CardStroke", Hex("#0F000000"));
-            Set("FooterBackground", Hex("#0A000000"));
+            Set("PanelTint", Hex("#A6F3F3F3"));
+            Set("SubtleFill", Hex("#80FFFFFF"));
+            Set("FooterBackground", Hex("#0C000000"));
             Set("FooterStroke", Hex("#0F000000"));
             Set("TrackBrush", Hex("#1A000000"));
             Set("ButtonBackground", Hex("#B3FFFFFF"));
