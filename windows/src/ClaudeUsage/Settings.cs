@@ -61,10 +61,11 @@ public sealed class Settings
         try
         {
             Directory.CreateDirectory(Folder);
-            SentAlerts = SentAlerts.TakeLast(50).ToList();
+            SentAlerts = SentAlerts.Skip(Math.Max(0, SentAlerts.Count - 50)).ToList();
             var tmp = FilePath + ".tmp";
             File.WriteAllText(tmp, JsonSerializer.Serialize(this, Json));
-            File.Move(tmp, FilePath, overwrite: true);
+            if (File.Exists(FilePath)) File.Replace(tmp, FilePath, null);
+            else File.Move(tmp, FilePath);
         }
         catch (Exception e)
         {
@@ -107,7 +108,7 @@ static class StartupRegistration
     /// <summary>The installer keeps a stable launcher one folder up from the versioned app folder.</summary>
     static string ExePath()
     {
-        var exe = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule!.FileName;
+        var exe = Process.GetCurrentProcess().MainModule!.FileName;
         var dir = Path.GetDirectoryName(exe)!;
         if (string.Equals(Path.GetFileName(dir), "current", StringComparison.OrdinalIgnoreCase))
         {
@@ -134,7 +135,11 @@ static class Log
                 Directory.CreateDirectory(Dir);
                 var info = new FileInfo(FilePath);
                 if (info.Exists && info.Length > 512 * 1024)
-                    File.Move(FilePath, Path.Combine(Dir, "claude-usage.old.log"), overwrite: true);
+                {
+                    var old = Path.Combine(Dir, "claude-usage.old.log");
+                    if (File.Exists(old)) File.Delete(old);
+                    File.Move(FilePath, old);
+                }
                 File.AppendAllText(FilePath, $"{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} {message}{Environment.NewLine}");
             }
         }

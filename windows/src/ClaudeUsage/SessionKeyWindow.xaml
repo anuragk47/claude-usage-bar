@@ -1,16 +1,17 @@
-<Window x:Class="ClaudeUsage.SessionKeyWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Paste your claude.ai session key" Width="440" SizeToContent="Height" ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen" ThemeMode="System" FontFamily="Segoe UI">
+<local:FluentWindow x:Class="ClaudeUsage.SessionKeyWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ClaudeUsage"
+                    Title="Paste your claude.ai session key" Width="440" SizeToContent="Height" ResizeMode="NoResize"
+                    WindowStartupLocation="CenterScreen">
     <StackPanel Margin="24">
         <TextBlock Text="Paste your claude.ai session key" FontSize="16" FontWeight="SemiBold" />
-        <TextBlock TextWrapping="Wrap" Margin="0,8,0,12" FontSize="13"
+        <TextBlock TextWrapping="Wrap" Margin="0,8,0,12" FontSize="13" Foreground="{DynamicResource TextSecondary}"
                    Text="In your browser on claude.ai, open Developer Tools (F12) → Application → Cookies → https://claude.ai and copy the value of “sessionKey”. It's stored only on this PC." />
-        <PasswordBox x:Name="KeyBox" />
+        <PasswordBox x:Name="KeyBox" Style="{StaticResource FluentPasswordBox}" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="Connect" IsDefault="True" MinWidth="88" Margin="0,0,8,0" Click="Connect_Click" />
-            <Button Content="Cancel" IsCancel="True" MinWidth="88" />
+            <Button Content="Connect" IsDefault="True" MinWidth="88" Margin="0,0,8,0" Style="{StaticResource PrimaryButton}" Click="Connect_Click" />
+            <Button Content="Cancel" IsCancel="True" MinWidth="88" Style="{StaticResource SecondaryButton}" />
         </StackPanel>
     </StackPanel>
-</Window>
+</local:FluentWindow>

@@ -1,11 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- .NET Framework 4.8 is built into every Windows 10 (1903+) and Windows 11 PC, so the app
+         doesn't carry its own .NET: a few MB to download, nothing extra to install. -->
+    <TargetFramework>net48</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
-    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- AnyCPU without the 32-bit preference: runs as a 64-bit app on Intel/AMD PCs and on ARM PCs. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
     <Nullable>enable</Nullable>
     <!-- Off on purpose: WPF and Windows Forms share many type names (Application, Color, Brush…). -->
     <ImplicitUsings>disable</ImplicitUsings>
@@ -19,15 +23,20 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>ClaudeUsage.Program</StartupObject>
-    <!-- WPF0001: Window.ThemeMode (Windows 11 Fluent styles) is marked experimental.
-         WFO0003: Windows Forms (only used for the tray icon) prefers its own DPI setting; WPF reads the manifest. -->
-    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <!-- Nullable warnings for framework APIs without annotations aren't useful here. -->
+    <NoWarn>$(NoWarn);CS8600;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
     <PackageReference Include="Velopack" Version="1.*" />
+    <!-- Windows Runtime APIs (accent colour, battery saver) for a .NET Framework app. -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.22621.*" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
   <ItemGroup>

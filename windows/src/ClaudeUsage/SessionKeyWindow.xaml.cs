@@ -2,7 +2,7 @@ using System.Windows;
 
 namespace ClaudeUsage;
 
-public partial class SessionKeyWindow : Window
+public partial class SessionKeyWindow : FluentWindow
 {
     public string Key => KeyBox.Password.Trim();
 

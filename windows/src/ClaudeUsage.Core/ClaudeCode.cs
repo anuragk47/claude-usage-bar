@@ -66,7 +66,7 @@ public sealed record ClaudeCodeCredentials(string Token, DateTimeOffset? Expires
         }
     }
 
-    static string Capitalize(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
+    static string Capitalize(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 }
 
 /// <summary>Anthropic's usage endpoint, called with Claude Code's sign-in (same request as the Mac app).</summary>
@@ -98,7 +98,7 @@ public sealed class AnthropicUsageClient
                 return new FetchResult.RateLimited(response.Headers.RetryAfter?.Delta);
             if (!response.IsSuccessStatusCode)
                 return new FetchResult.Failed($"The usage request failed (HTTP {(int)response.StatusCode}).");
-            var body = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
             var windows = UsageParser.Parse(body);
             var account = creds.Plan is { } plan ? $"{plan} plan · via Claude Code" : "Via Claude Code";
             return new FetchResult.Success(new UsageSnapshot(windows, account, DateTimeOffset.UtcNow));

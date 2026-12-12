@@ -10,7 +10,7 @@
   <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><img src="docs/images/download-windows.svg" height="64" alt="Download for Windows 11"></a>
 </p>
 
-<p align="center"><sub>Free · open source · macOS 13+ (Apple Silicon and Intel) · Windows 11 (<a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup-arm64.exe">ARM PCs</a>) · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest">all downloads</a></sub></p>
+<p align="center"><sub>Free · open source · macOS 13+ (Apple Silicon and Intel) · Windows 11 (Intel, AMD and ARM PCs) · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest">all downloads</a></sub></p>
 
 <p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fanuragk47%2Fclaude-usage-bar%2Fbadges%2Fdownloads.json&amp;style=flat-square" alt="Downloads"></a></p>
 
@@ -387,9 +387,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 <p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><b>⬇︎ Download ClaudeUsage-Setup.exe</b></a></p>
 
-That's the one for almost every PC. If your PC has an ARM processor (for example a Surface Pro with Snapdragon or a Copilot+ PC), download **[ClaudeUsage-Setup-arm64.exe](https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup-arm64.exe)** instead.
-
-> **Not sure which you have?** Open **Settings → System → About** and look at **System type**. "x64-based processor" → the normal download. "ARM-based processor" → the ARM one. (The normal one also runs on ARM PCs, just a little slower.)
+It's one small download (a few MB) for every Windows 10 and 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
 
 <a name="win-run"></a>
 
@@ -636,7 +634,7 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 | `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) for the README badge and writes them to the `badges` branch |
 | `Resources/` | App icon: `AppIcon.icns` (used by the app), `AppIcon.png` (1024 px master) and `AppIcon-source.html` (its editable source); `dmg-background.png` / `@2x` (the .dmg window, source in `dmg-background.html`) |
 
-**Windows:** the app lives in [`windows/`](windows): a WPF tray app on .NET 10 (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds both installers with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
+**Windows:** the app lives in [`windows/`](windows): a WPF tray app on the .NET Framework 4.8 built into Windows, so the download stays a few MB (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds the installer with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
 
 To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and the Windows installers and attaches them to the release within a few minutes.
 

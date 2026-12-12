@@ -64,7 +64,7 @@ public static class Format
             if (includeWeekly && snap.Weekly is { } w) text += $" · Week {Levels.Whole(w.Percent)}%";
             if (problem is not null) text += $" · {problem}";
         }
-        return text.Length <= 127 ? text : text[..126] + "…";
+        return text.Length <= 127 ? text : text.Substring(0, 126) + "…";
     }
 
     static string Plural(long n, string word) => n == 1 ? word : word + "s";

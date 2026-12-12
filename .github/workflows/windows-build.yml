@@ -32,7 +32,7 @@ jobs:
           path: windows/dist/ClaudeUsage-Setup.exe
           compression-level: 0
 
-      - name: Keep everything else (ARM installer, update feed)
+      - name: Keep everything else (portable zip, update feed)
         uses: actions/upload-artifact@v4
         with:
           name: ClaudeUsage-windows-all

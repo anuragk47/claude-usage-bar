@@ -157,7 +157,7 @@ public partial class FlyoutWindow : PopupWindow
         if (w is null) return;
         var level = Levels.For(w.Percent);
         value.Text = $"{Levels.Whole(w.Percent)}%";
-        bar.Tag = Math.Clamp(w.Percent, 0, 100);
+        bar.Tag = Num.Clamp(w.Percent, 0, 100);
         fill.Background = app.Theme.BarBrush(level);
         SizeFill(bar, fill);
         reset.Text = Format.ResetLine(w, now);
@@ -184,7 +184,7 @@ public partial class FlyoutWindow : PopupWindow
     /// <summary>The fill arc of the 20 × 20 header gauge (half circle centred at 10,14, radius 7).</summary>
     static Geometry ArcGeometry(double percent)
     {
-        var p = Math.Clamp(percent, 0, 100) / 100.0;
+        var p = Num.Clamp(percent, 0, 100) / 100.0;
         if (p <= 0) return Geometry.Empty;
         var angle = Math.PI * (1 - p);
         var end = new Point(10 + 7 * Math.Cos(angle), 14 - 7 * Math.Sin(angle));

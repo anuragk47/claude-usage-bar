@@ -105,7 +105,7 @@ static class IconRenderer
     static void DrawArc(Graphics g, float cx, float cy, float r, float stroke, int percent, Color color)
     {
         using var pen = new Pen(color, stroke) { StartCap = LineCap.Round, EndCap = LineCap.Round };
-        float sweep = 180f * Math.Clamp(percent, 0, 100) / 100f;
+        float sweep = 180f * Num.Clamp(percent, 0, 100) / 100f;
         if (sweep < 1) sweep = 1;
         g.DrawArc(pen, cx - r, cy - r, 2 * r, 2 * r, 180, sweep);
     }
