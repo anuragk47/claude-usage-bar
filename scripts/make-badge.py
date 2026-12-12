@@ -1,5 +1,5 @@
 """Draws the README's downloads badge: a cream pill with the app icon's dial (its needle swings up
-and its eyes blink), the count, "& counting" and a twinkling sparkle.
+on load; every 5 s it blinks, hops and wiggles its needle), the count, "& counting" and a twinkling sparkle.
 
     python3 scripts/make-badge.py 1234 > downloads.svg
 
@@ -35,16 +35,25 @@ def width(text: str, size: float, bold: bool = False) -> float:
 
 
 ICON = """
+  <g>
+  <animateTransform attributeName="transform" type="translate" dur="5s" begin="2s" repeatCount="indefinite"
+    values="0 0; 0 0; 0 -2.5; 0 0.6; 0 0" keyTimes="0; 0.8; 0.86; 0.93; 1" calcMode="spline"
+    keySplines="0 0 1 1; 0.3 0 0.3 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
   <circle cx="{cx}" cy="20" r="{r_ring}" fill="#fff" stroke="#E7BFA6" stroke-width="1"/>
   <g transform="translate({ox} {oy}) scale({s}) translate(-192 -192)">
     <circle cx="512" cy="512" r="320" fill="url(#dial)"/>
     <path d="M262 527 A250 250 0 0 1 762 527" fill="none" stroke="url(#arc)" stroke-width="58" stroke-linecap="round"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="5s" begin="2s" repeatCount="indefinite"
+        values="0 512 527; 0 512 527; -16 512 527; 12 512 527; -7 512 527; 3 512 527; 0 512 527"
+        keyTimes="0; 0.8; 0.84; 0.88; 0.92; 0.96; 1"/>
     <g transform="rotate(14.4 512 527)">
       <rect x="499" y="337" width="26" height="203" rx="13" fill="#2b2233"/>
       <animateTransform attributeName="transform" type="rotate" dur="1.6s" begin="0s" fill="freeze"
         values="-80 512 527; 32 512 527; 6 512 527; 18 512 527; 14.4 512 527"
         keyTimes="0; 0.45; 0.7; 0.85; 1" calcMode="spline"
         keySplines="0.3 0 0.2 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
+    </g>
     </g>
     <ellipse cx="362" cy="589" rx="38" ry="21" fill="#ff8fa3" fill-opacity="0.55"/>
     <ellipse cx="662" cy="589" rx="38" ry="21" fill="#ff8fa3" fill-opacity="0.55"/>
@@ -58,13 +67,14 @@ ICON = """
     </g>
     <ellipse cx="512" cy="527" rx="34" ry="28" fill="#2b2233"/>
     <path d="M454 597 Q512 649 570 597" fill="none" stroke="#2b2233" stroke-width="15" stroke-linecap="round"/>
+  </g>
   </g>"""
 
-# A quick blink every 4.5 s (both eyes together).
-BLINK = ('<animate attributeName="ry" dur="4.5s" begin="2s" repeatCount="indefinite" '
-         'values="34;34;4;34;34" keyTimes="0;0.9;0.93;0.96;1"/>')
-BLINK_SHINE = ('<animate attributeName="opacity" dur="4.5s" begin="2s" repeatCount="indefinite" '
-               'values="1;1;0;1;1" keyTimes="0;0.9;0.93;0.96;1"/>')
+# Every 5 s: a blink, then the dial hops and the needle wiggles (see ICON).
+BLINK = ('<animate attributeName="ry" dur="5s" begin="2s" repeatCount="indefinite" '
+         'values="34;34;4;34;34" keyTimes="0;0.7;0.73;0.76;1"/>')
+BLINK_SHINE = ('<animate attributeName="opacity" dur="5s" begin="2s" repeatCount="indefinite" '
+               'values="1;1;0;1;1" keyTimes="0;0.7;0.73;0.76;1"/>')
 
 SPARKLE = """
   <g transform="translate({x} 20) scale(1.3)">
