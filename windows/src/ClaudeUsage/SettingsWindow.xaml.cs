@@ -4,7 +4,7 @@ using System.Windows;
 
 namespace ClaudeUsage;
 
-public partial class SettingsWindow : Window
+public partial class SettingsWindow : FluentWindow
 {
     readonly App app = App.Instance;
     bool loading;
@@ -27,7 +27,9 @@ public partial class SettingsWindow : Window
         StyleGaugeNumber.IsChecked = s.IconStyle == IconStyle.GaugeWithNumber;
         StyleNumber.IsChecked = s.IconStyle == IconStyle.Number;
         TooltipWeekly.IsChecked = s.TooltipShowsWeekly;
-        AlertsBox.SelectedIndex = (int)s.Alerts;
+        AlertOff.IsChecked = s.Alerts == AlertMode.Off;
+        Alert90.IsChecked = s.Alerts == AlertMode.At90;
+        Alert7590.IsChecked = s.Alerts == AlertMode.At75And90;
         StartupBox.IsChecked = StartupRegistration.IsEnabled;
         AutoUpdateBox.IsChecked = s.AutoUpdate;
         VersionText.Text = $"Version {app.Updater.CurrentVersion}";
@@ -75,10 +77,10 @@ public partial class SettingsWindow : Window
         app.UpdateTray();
     }
 
-    void Alerts_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    void Alerts_Checked(object sender, RoutedEventArgs e)
     {
-        if (loading || AlertsBox.SelectedIndex < 0) return;
-        app.Settings.Alerts = (AlertMode)AlertsBox.SelectedIndex;
+        if (loading) return;
+        app.Settings.Alerts = sender == AlertOff ? AlertMode.Off : sender == Alert7590 ? AlertMode.At75And90 : AlertMode.At90;
         app.Settings.Save();
     }
 

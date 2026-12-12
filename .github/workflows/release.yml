@@ -59,7 +59,7 @@ jobs:
             The first time you open it, macOS will say it can't verify the app. Go to
             **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
-            **Windows 11:** download `ClaudeUsage-Setup.exe` below (`ClaudeUsage-Setup-arm64.exe` on ARM PCs)
+            **Windows 11:** download `ClaudeUsage-Setup.exe` below
             and run it. If Windows says it protected your PC, click **More info → Run anyway**.
 
             You only need to do this once: from v1.1.0 on, the Mac app updates itself (click the gauge → **Check for Updates…**), and so does the Windows app. Full guides: [macOS](https://github.com/${{ github.repository }}#macos-guide) · [Windows](https://github.com/${{ github.repository }}#windows-guide)

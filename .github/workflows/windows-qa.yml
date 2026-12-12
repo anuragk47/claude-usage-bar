@@ -25,7 +25,7 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Build the app
-        run: dotnet publish windows/src/ClaudeUsage/ClaudeUsage.csproj -c Release -r win-x64 --self-contained true -o qa-app
+        run: dotnet publish windows/src/ClaudeUsage/ClaudeUsage.csproj -c Release -o qa-app
 
       - name: Run it and take screenshots
         shell: pwsh

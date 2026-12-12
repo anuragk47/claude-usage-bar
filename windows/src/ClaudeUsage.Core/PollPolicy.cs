@@ -74,7 +74,7 @@ public static class PollPolicy
         else if (c.Failures > 0)
         {
             var b = Backoff[Math.Min(c.Failures, Backoff.Length) - 1];
-            delay = b * (1 + 0.2 * Math.Clamp(c.Jitter, -1, 1));
+            delay = b.Times(1 + 0.2 * Num.Clamp(c.Jitter, -1, 1));
         }
         else
         {
@@ -83,7 +83,7 @@ public static class PollPolicy
             {
                 // Limit reached: nothing changes until the reset. Fetch just after it (capped below);
                 // if the reset time is unknown, check now and then.
-                delay = c.Idle ? IdleInterval : Normal * 5;
+                delay = c.Idle ? IdleInterval : Normal.Times(5);
             }
             else
             {
@@ -91,7 +91,7 @@ public static class PollPolicy
                     : pct >= Levels.CriticalAt ? AtEdge
                     : pct >= Levels.WarningAt ? NearLimit
                     : Normal;
-                if (c.EnergySaver) delay *= 2;
+                if (c.EnergySaver) delay = delay.Times(2);
             }
         }
 

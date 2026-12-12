@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Windows;
+using ClaudeUsage.Core;
 
 namespace ClaudeUsage;
 
@@ -29,8 +30,8 @@ public partial class MenuWindow : PopupWindow
         ShowPlaced((w, h) =>
         {
             var (work, _) = Native.MonitorAt(cursor);
-            int x = Math.Clamp(cursor.X - w / 2, work.Left, work.Right - w);
-            int y = Math.Clamp(cursor.Y - h, work.Top, work.Bottom - h);
+            int x = Num.Clamp(cursor.X - w / 2, work.Left, Math.Max(work.Left, work.Right - w));
+            int y = Num.Clamp(cursor.Y - h, work.Top, Math.Max(work.Top, work.Bottom - h));
             return (x, y);
         });
     }
