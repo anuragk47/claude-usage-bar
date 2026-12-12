@@ -16,19 +16,25 @@ fi
 
 # Build in a temporary folder, so no extra copy of the app is left lying around
 # for Launchpad and Spotlight to pick up.
+SPARKLE_DIR="$(scripts/fetch-sparkle.sh)" || exit 1  # the auto-update framework, downloaded once into .build/
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 APP="$WORK/$NAME.app"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
 
 echo "Compiling…"
 swiftc -O -parse-as-library \
   -target "$(uname -m)-apple-macos13.0" \
   Sources/*.swift \
+  -F "$SPARKLE_DIR" -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
   -o "$APP/Contents/MacOS/ClaudeUsageBar"
+ditto "$SPARKLE_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-codesign --force --sign - "$APP" >/dev/null
+# A build from source shouldn't replace itself with the latest release: no automatic update checks.
+# (Check for Updates… still works if you want the release.)
+/usr/libexec/PlistBuddy -c "Set :SUEnableAutomaticChecks false" "$APP/Contents/Info.plist"
+codesign --force --deep --sign - "$APP" >/dev/null
 
 echo "Quitting the running copy…"
 osascript -e "tell application id \"$BUNDLE_ID\" to quit" >/dev/null 2>&1 || true

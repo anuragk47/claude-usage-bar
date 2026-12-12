@@ -24,5 +24,16 @@
     <true/>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <!-- Updates (Sparkle). The feed is the appcast.xml attached to the latest GitHub release. -->
+    <key>SUFeedURL</key>
+    <string>https://github.com/anuragk47/claude-usage-bar/releases/latest/download/appcast.xml</string>
+    <!-- Public half of the update signing key (the private half is the SPARKLE_PRIVATE_KEY secret). -->
+    <key>SUPublicEDKey</key>
+    <string>qqRQ0dCfXWhPd1qGZa1fTfg+bh2rsQ11B0PLivBLet4=</string>
+    <!-- Check once a day, without first asking whether to. -->
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
+    <key>SUScheduledCheckInterval</key>
+    <integer>86400</integer>
 </dict>
 </plist>

@@ -235,6 +235,7 @@ Click the gauge → **Options**. A tick means it's on.
 | **Show Weekly % in Menu Bar** | Shows your weekly limit next to the session one (`42% · 18%`). Turn it off to show only the session. *(On by default)* |
 | **Alert at 80% and 95%** | Sends a Mac notification when your session or weekly limit reaches 80% and again at 95%. *(On by default)* |
 | **Open at Login** | Starts the app automatically when you log in to your Mac. *(Off by default — turn this on so it's always there)* |
+| **Check for Updates Automatically** | Checks this repo's releases once a day for a new version. *(On by default)* |
 | **Disconnect Account** | Signs out, so you can connect a different account or pick another option. |
 
 > **Notifications not showing?** The first time, macOS asks whether Claude Usage may send notifications — click **Allow**. You can change this later in System Settings → Notifications → Claude Usage.
@@ -245,11 +246,17 @@ Click the gauge → **Options**. A tick means it's on.
 
 ### 6. Updating
 
+From version 1.1.0, the app updates itself. Once a day it checks this repo for a new version; when there is one, the menu shows **Update to …** at the top. Click it, then **Install Update**: the app downloads it, checks it's genuine, replaces itself and reopens. No dragging, and no **Open Anyway** again.
+
+To check right now: click the gauge → **Check for Updates…**. Your settings and sign-in are kept.
+
+**On 1.0.3 or earlier?** Those versions can't update themselves, so update by hand once:
+
 1. Click the gauge → **Quit Claude Usage**.
 2. Download the latest **[ClaudeUsage.dmg](https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage.dmg)** and drag Claude Usage to Applications again. Choose **Replace** when asked.
 3. Open it. You may need to click **Open Anyway** once more (step 3 of [Install](#mac-install)).
 
-Your settings and sign-in are kept. If you built it yourself, run `./build.sh` from the new source instead.
+If you built it yourself, run `./build.sh` from the new source instead (builds from source don't check for updates on their own).
 
 > If you connected with Claude Code (Option B), macOS may ask about keychain access again after an update — click **Always Allow** once more.
 
@@ -356,7 +363,8 @@ claude.ai sessions last for weeks but do eventually end. Connect again with **Si
 ### 9. Privacy
 
 - Everything runs **on your Mac**. There's no server, account or tracking.
-- The app only talks to Anthropic: `claude.ai` (Options A and C) or `api.anthropic.com` (Option B), to read your usage — the same numbers as claude.ai → Settings → Usage.
+- To read your usage, the app talks only to Anthropic: `claude.ai` (Options A and C) or `api.anthropic.com` (Option B) — the same numbers as claude.ai → Settings → Usage.
+- To check for updates, it also asks GitHub for this repo's latest release once a day (turn this off in Options). Updates are signed, and the app refuses one that isn't.
 - Your sign-in stays where it already lives: Claude Code's sign-in stays in your macOS keychain, and claude.ai sign-ins are kept by the app on this Mac only.
 
 <p align="right"><a href="#contents">↑ Back to contents</a></p>
@@ -622,15 +630,18 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 
 ## For developers
 
-**Mac:** a native AppKit + SwiftUI menu bar app (`NSStatusItem` with an `NSMenu`), no dependencies and no Xcode project — `swiftc` compiles `Sources/*.swift` and the bundle is ad-hoc signed.
+**Mac:** a native AppKit + SwiftUI menu bar app (`NSStatusItem` with an `NSMenu`) and no Xcode project — `swiftc` compiles `Sources/*.swift` and the bundle is ad-hoc signed. The one dependency is [Sparkle](https://sparkle-project.org) for updates, downloaded at a pinned version and checksum by `scripts/fetch-sparkle.sh`.
 
 | File | What's in it |
 |---|---|
 | `Sources/App.swift` | App entry, status item, menu, options |
 | `Sources/UsageMenuView.swift` | The usage section at the top of the menu (SwiftUI) |
+| `Sources/Updater.swift` | Updates via Sparkle: daily checks, the menu's **Update to …** item, Check for Updates… |
 | `Sources/UsageStore.swift` | Fetching usage (Claude Code keychain token or claude.ai session), parsing, back-off, notifications, sign-in window |
 | `build.sh` | Builds and installs to `/Applications` |
 | `scripts/make-dmg.sh` | Builds a universal (Apple Silicon + Intel) app and `dist/ClaudeUsage.dmg` |
+| `scripts/fetch-sparkle.sh` | Downloads Sparkle once into `.build/` and checks its SHA-256 |
+| `scripts/make-appcast.sh` | Signs the .dmg and writes `dist/appcast.xml`, the update feed attached to each release (checks the signature with `scripts/check-update-signature.py` first) |
 | `scripts/dmg-settings.py` | Layout of the .dmg window for [dmgbuild](https://dmgbuild.readthedocs.io): size, icon positions, background |
 | `.github/workflows/release.yml` | On a `v*` tag, builds the .dmg on GitHub's Macs and the Windows installers on GitHub's Windows machines, and attaches them to a Release |
 | `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) for the README badge and writes them to the `badges` branch |
@@ -639,6 +650,8 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 **Windows:** the app lives in [`windows/`](windows): a WPF tray app on .NET 10 (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds both installers with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
 
 To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and the Windows installers and attaches them to the release within a few minutes.
+
+**Mac updates:** installed copies read `appcast.xml` from the latest release (`SUFeedURL` in `Info.plist`) and only install an update whose EdDSA signature matches `SUPublicEDKey`. The release workflow signs with the `SPARKLE_PRIVATE_KEY` secret and stops if it's missing or doesn't match the public key. To set up a fork: download [Sparkle](https://github.com/sparkle-project/Sparkle/releases), run `./bin/generate_keys` (prints the public key for `Info.plist`), then `./bin/generate_keys -x sparkle-key.txt` and paste that file's contents into a repository secret named `SPARKLE_PRIVATE_KEY`; delete the file afterwards. The key stays in your login keychain; losing it means installed copies can't update anymore.
 
 Issues and pull requests are welcome.
 
