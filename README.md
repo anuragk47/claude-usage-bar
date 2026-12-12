@@ -12,7 +12,7 @@
 
 <p align="center"><sub>Free · open source · macOS 13+ (Apple Silicon and Intel) · Windows 11 (Intel, AMD and ARM PCs) · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest">all downloads</a></sub></p>
 
-<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fanuragk47%2Fclaude-usage-bar%2Fbadges%2Fdownloads.json&amp;style=flat-square" alt="Downloads"></a></p>
+<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://raw.githubusercontent.com/anuragk47/claude-usage-bar/badges/downloads.svg" height="40" alt="Downloads"></a></p>
 
 No more opening Claude → Settings → Usage every time. A small gauge sits next to your clock — in the Mac menu bar or the Windows taskbar — and fills up as you use your 5-hour session. Click it to see your session and weekly limits, and when they reset.
 
@@ -25,11 +25,19 @@ No more opening Claude → Settings → Usage every time. A small gauge sits nex
 </p>
 <p align="center"><sub>On Mac: click the gauge for your session and weekly limits, with exactly when they reset · Options right in the menu</sub></p>
 
+<p align="center">
+  <img src="docs/images/win-panel-dark.png" height="400" alt="Windows 11: the frosted-glass panel in dark mode, above the gauge in the taskbar">
+  &nbsp;&nbsp;
+  <img src="docs/images/win-panel-light.png" height="400" alt="Windows 11: the same panel in light mode">
+</p>
+<p align="center"><sub>On Windows 11: a frosted-glass panel like Wi-Fi and volume, in dark or light mode</sub></p>
+
 - 🟢 **Always visible** — your current session (and, if you like, your weekly limit) next to the clock
 - 🟠 **Warns you early** — turns amber at 75% and red at 90%
 - 🔔 **Notifications** before you hit the limit, so you're never cut off mid-task
 - 🪟 **Feels native on both** — a standard macOS menu like Battery or Wi-Fi; on Windows 11, a frosted-glass panel like the volume and Wi-Fi panels. Light and dark mode on both.
-- 🔒 **Private** — runs entirely on your computer and talks only to Anthropic
+- 🔒 **Private** — runs entirely on your computer and talks only to Anthropic (plus a daily update check with GitHub)
+- ✨ **Keeps itself up to date** — new versions install in a click on Mac and in the background on Windows
 
 > **Not an official Anthropic app.** It reads the same numbers you see on claude.ai → Settings → Usage, using endpoints Anthropic doesn't document. If Anthropic changes them, the app may stop working until it's updated.
 
@@ -218,6 +226,8 @@ Click the gauge to open the menu.
 - **Open Claude** — opens the Claude desktop app (or claude.ai if you don't have it)
 - **Usage Settings** — opens claude.ai's usage page
 - **Plans & Billing** — opens claude.ai's billing page, if you want to upgrade
+- **Update to …** — appears at the top when a new version is ready (see [Updating](#mac-updating))
+- **Check for Updates…** — check for a new version right now
 - **Quit Claude Usage** (⌘Q)
 
 ---
@@ -268,9 +278,10 @@ If you built it yourself, run `./build.sh` from the new source instead (builds f
 
 1. Click the gauge → **Quit Claude Usage**.
 2. Open **Finder → Applications** and drag **Claude Usage** to the Trash.
-3. *(Optional)* Remove its saved settings by pasting this into Terminal:
+3. *(Optional)* Remove its saved settings and any downloaded update by pasting this into Terminal:
    ```bash
    defaults delete com.anurag.claudeusagebar
+   rm -rf ~/Library/Caches/com.anurag.claudeusagebar
    ```
 4. *(Optional)* If you turned on Open at Login, check **System Settings → General → Login Items** and remove any leftover entry.
 
@@ -381,7 +392,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 ### 1. What you need
 
-- A PC running **Windows 11**. (It's built for Windows 11; Windows 10 version 2004 or later should work too, with a plainer, non-see-through panel.)
+- A PC running **Windows 11**. Windows 10 isn't supported.
 - A **paid Claude plan** (Pro, Max or Team) — these are the plans with session and weekly limits
 - About **2 minutes**. No administrator password is needed.
 
@@ -395,7 +406,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 <p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><b>⬇︎ Download ClaudeUsage-Setup.exe</b></a></p>
 
-It's one small download (a few MB) for every Windows 10 and 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
+It's one small download (about 12 MB, and about 3 MB once installed) for every Windows 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
 
 <a name="win-run"></a>
 
@@ -406,6 +417,12 @@ Open **ClaudeUsage-Setup.exe** from your Downloads folder. Windows may stop it w
 > **Windows protected your PC** — Microsoft Defender SmartScreen prevented an unrecognized app from starting.
 
 This is expected. Click **More info**, then **Run anyway**.
+
+<p align="center">
+  <img src="docs/images/win-smartscreen.png" width="340" alt="Windows protected your PC — click More info">
+  &nbsp;
+  <img src="docs/images/win-smartscreen-runanyway.png" width="340" alt="After More info — click Run anyway">
+</p>
 
 > **Why the warning?** Windows warns about apps that aren't signed with a paid code-signing certificate. This free app is open source instead: you can read every line of code in this repo, and the installer is built from it automatically by GitHub.
 
@@ -419,11 +436,15 @@ The installer takes a few seconds. It installs for your Windows account only, ad
 
 The first time it opens, the Claude Usage panel appears in the bottom-right corner and asks you to connect. Pick **one** option — Claude Code, claude.ai and the Claude apps all share the same limits, so any of them shows the same numbers.
 
+<p align="center"><img src="docs/images/win-connect.png" width="380" alt="The connect panel: Sign in with claude.ai (recommended), Use Claude Code's sign-in, or Paste a session key"></p>
+
 #### Option A — Sign in with claude.ai *(recommended)*
 
 1. Click **Sign in with claude.ai**. A window opens with claude.ai's normal sign-in page.
 2. Sign in **with your email address** (Claude emails you a code or link).
 3. The window closes by itself when you're in, and the panel opens with your usage.
+
+<p align="center"><img src="docs/images/win-signin.png" width="320" alt="The Sign in to Claude window, showing claude.ai's sign-in page"></p>
 
 > **"Continue with Google" may not work** in this window — Google sometimes blocks sign-ins from windows inside apps. Use your email instead, or Option C.
 
@@ -482,21 +503,25 @@ Or simply click **^** and drag the gauge onto the taskbar next to the clock.
 | **Faded** | The numbers may be out of date: the sign-in expired, or the app couldn't check for over 15 minutes |
 | An **empty gauge with a dot** | Not connected yet — click it to connect |
 
-**Hover** over the icon for the exact numbers, for example *Claude · Session 78% (resets in 1 hr 48 min) · Week 34%*.
+**Hover** over the icon for the exact numbers:
+
+<p align="center"><img src="docs/images/win-tooltip.png" width="507" alt="Tooltip: Claude · Session 24% (resets in 4 hr 36 min) · Week 16%"></p>
 
 Prefer a number? Right-click → **Tray icon** and pick one of three styles:
 
-| Style | What it shows |
-|---|---|
-| **Gauge** *(default)* | The filling gauge. Easiest to read. |
-| **Gauge with number** | A smaller gauge with your session % underneath |
-| **Number** | Just your session % (shows **!** at the limit) |
+| Style | Looks like | What it shows |
+|---|---|---|
+| **Gauge** *(default)* | <img src="docs/images/win-icon-gauge.png" width="150" alt="Gauge icon in the taskbar"> | The filling gauge. Easiest to read. |
+| **Gauge with number** | <img src="docs/images/win-icon-gauge-number.png" width="150" alt="Gauge with 24 underneath"> | A smaller gauge with your session % underneath |
+| **Number** | <img src="docs/images/win-icon-number.png" width="150" alt="The number 24 in the taskbar"> | Just your session % (shows **!** at the limit) |
 
 The numbers are small at 100% display scaling; they're clearer at 125% and above (Settings → System → Display → Scale).
 
 #### The panel
 
 Click the gauge to open the panel. Click anywhere else, press **Esc** or click the gauge again to close it.
+
+<p align="center"><img src="docs/images/win-panel-dark.png" width="380" alt="The panel: current session 24%, resets in 4 hr 37 min; this week 16%, resets Thu 05:30"></p>
 
 - **Current session** — how much of your 5-hour session you've used, a bar, and when it resets ("Resets in 1 hr 48 min")
 - **This week** — your weekly limit across all models, with the day and time it resets ("Resets Thu, 9:30 AM"). If your plan has separate Opus or Sonnet limits, they're listed underneath.
@@ -507,6 +532,8 @@ Click the gauge to open the panel. Click anywhere else, press **Esc** or click t
 The panel is see-through (Windows' frosted-glass Acrylic) and follows your light or dark mode and accent colour. If you've turned off transparency effects or battery saver is on, it's solid instead — that's Windows' normal behaviour.
 
 #### The right-click menu
+
+<p align="center"><img src="docs/images/win-menu.png" width="400" alt="Right-click menu: Refresh now, Open usage on claude.ai, Tray icon styles, Start with Windows, Settings, Quit"></p>
 
 - **Refresh now** — check again right away
 - **Open usage on claude.ai** — opens claude.ai's usage page in your browser
@@ -527,6 +554,8 @@ You never need to refresh by hand. It checks every **2 minutes**, every **minute
 ### 6. Settings
 
 Right-click the icon → **Settings…** (or the ⚙ button in the panel).
+
+<p align="center"><img src="docs/images/win-settings.png" width="400" alt="The Settings window: tray icon style, tooltip, notifications, Start with Windows, updates"></p>
 
 | Setting | What it does |
 |---|---|
@@ -642,12 +671,13 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 | `scripts/make-appcast.sh` | Signs the .dmg and writes `dist/appcast.xml`, the update feed attached to each release (checks the signature with `scripts/check-update-signature.py` first) |
 | `scripts/dmg-settings.py` | Layout of the .dmg window for [dmgbuild](https://dmgbuild.readthedocs.io): size, icon positions, background |
 | `.github/workflows/release.yml` | On a `v*` tag, builds the .dmg on GitHub's Macs and the Windows installers on GitHub's Windows machines, and attaches them to a Release |
-| `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) for the README badge and writes them to the `badges` branch |
+| `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) and writes the README badge to the `badges` branch |
+| `scripts/make-badge.py` | Draws that badge (`downloads.svg`): the app icon with a swinging needle and blinking eyes, the count and a sparkle |
 | `Resources/` | App icon: `AppIcon.icns` (used by the app), `AppIcon.png` (1024 px master) and `AppIcon-source.html` (its editable source); `dmg-background.png` / `@2x` (the .dmg window, source in `dmg-background.html`) |
 
 **Windows:** the app lives in [`windows/`](windows): a WPF tray app on the .NET Framework 4.8 built into Windows, so the download stays a few MB (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds the installer with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
 
-To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and the Windows installers and attaches them to the release within a few minutes.
+To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.2.0` and **Publish release** (or `git tag v1.2.0 && git push origin v1.2.0`). GitHub builds the .dmg, its update feed (`appcast.xml`) and the Windows installer and attaches them to the release within a few minutes. Installed copies on both platforms pick the new version up by themselves. The Mac step needs the `SPARKLE_PRIVATE_KEY` secret (see Mac updates below).
 
 **Mac updates:** installed copies read `appcast.xml` from the latest release (`SUFeedURL` in `Info.plist`) and only install an update whose EdDSA signature matches `SUPublicEDKey`. The release workflow signs with the `SPARKLE_PRIVATE_KEY` secret and stops if it's missing or doesn't match the public key. To set up a fork: download [Sparkle](https://github.com/sparkle-project/Sparkle/releases), run `./bin/generate_keys` (prints the public key for `Info.plist`), then `./bin/generate_keys -x sparkle-key.txt` and paste that file's contents into a repository secret named `SPARKLE_PRIVATE_KEY`; delete the file afterwards. The key stays in your login keychain; losing it means installed copies can't update anymore.
 
