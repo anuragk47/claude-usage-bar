@@ -1,0 +1,14 @@
+OS: Microsoft Windows Server 2025 Datacenter build 26100
+Screen: 1024 x 768
+Icon renders: 168 files
+setup-dark : app running = True
+flyout-dark-78 : app running = True
+flyout-light-78 : app running = True
+flyout-dark-40 : app running = True
+flyout-dark-95 : app running = True
+flyout-light-100 : app running = True
+menu-dark : app running = True
+menu-light : app running = True
+settings-dark : app running = True
+settings-light : app running = True
+Errors in log: 0
