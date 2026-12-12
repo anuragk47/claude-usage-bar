@@ -94,7 +94,7 @@ public sealed class AnthropicUsageClient
             using var response = await http.SendAsync(request, ct).ConfigureAwait(false);
             if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 return new FetchResult.SignedOut(ExpiredMessage);
-            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+            if ((int)response.StatusCode == 429)
                 return new FetchResult.RateLimited(response.Headers.RetryAfter?.Delta);
             if (!response.IsSuccessStatusCode)
                 return new FetchResult.Failed($"The usage request failed (HTTP {(int)response.StatusCode}).");
