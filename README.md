@@ -12,7 +12,7 @@
 
 <p align="center"><sub>Free · open source · macOS 13+ (Apple Silicon and Intel) · Windows 11 (Intel, AMD and ARM PCs) · <a href="https://github.com/anuragk47/claude-usage-bar/releases/latest">all downloads</a></sub></p>
 
-<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fanuragk47%2Fclaude-usage-bar%2Fbadges%2Fdownloads.json&amp;style=flat-square" alt="Downloads"></a></p>
+<p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases"><img src="https://raw.githubusercontent.com/anuragk47/claude-usage-bar/badges/downloads.svg" height="40" alt="Downloads"></a></p>
 
 No more opening Claude → Settings → Usage every time. A small gauge sits next to your clock — in the Mac menu bar or the Windows taskbar — and fills up as you use your 5-hour session. Click it to see your session and weekly limits, and when they reset.
 
@@ -642,7 +642,8 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 | `scripts/make-appcast.sh` | Signs the .dmg and writes `dist/appcast.xml`, the update feed attached to each release (checks the signature with `scripts/check-update-signature.py` first) |
 | `scripts/dmg-settings.py` | Layout of the .dmg window for [dmgbuild](https://dmgbuild.readthedocs.io): size, icon positions, background |
 | `.github/workflows/release.yml` | On a `v*` tag, builds the .dmg on GitHub's Macs and the Windows installers on GitHub's Windows machines, and attaches them to a Release |
-| `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) for the README badge and writes them to the `badges` branch |
+| `.github/workflows/download-stats.yml` | Every 6 hours, counts installer downloads (.dmg and Setup .exe) and writes the README badge to the `badges` branch |
+| `scripts/make-badge.py` | Draws that badge (`downloads.svg`): the app icon with a swinging needle and blinking eyes, the count and a sparkle |
 | `Resources/` | App icon: `AppIcon.icns` (used by the app), `AppIcon.png` (1024 px master) and `AppIcon-source.html` (its editable source); `dmg-background.png` / `@2x` (the .dmg window, source in `dmg-background.html`) |
 
 **Windows:** the app lives in [`windows/`](windows): a WPF tray app on the .NET Framework 4.8 built into Windows, so the download stays a few MB (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds the installer with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.

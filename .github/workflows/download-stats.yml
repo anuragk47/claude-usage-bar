@@ -4,7 +4,8 @@
 # releases. GitHub's own total would also count the Windows update feed, which every installed copy
 # fetches when it checks for updates, so it would grow with every check rather than every download.
 #
-# Writes a small JSON file to the `badges` branch; the badge in the README reads it through shields.io.
+# Writes the badge to the `badges` branch: downloads.svg (the README's playful badge, drawn by
+# scripts/make-badge.py) and downloads.json (the same number for shields.io, in case it's linked elsewhere).
 name: Download stats
 
 on:
@@ -21,6 +22,8 @@ jobs:
   count:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Count installer downloads and publish the badge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,10 +39,12 @@ jobs:
           fi
           echo "Installer downloads: $total"
 
-          mkdir badge && cd badge
+          mkdir badge
+          python3 scripts/make-badge.py "$total" > badge/downloads.svg
+          cd badge
           git init -q -b badges
           printf '{"schemaVersion":1,"label":"downloads","message":"%s","color":"B85A3A"}\n' "$label" > downloads.json
-          git add downloads.json
+          git add downloads.json downloads.svg
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Download count: $total"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" badges
