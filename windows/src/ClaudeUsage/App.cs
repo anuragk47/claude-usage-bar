@@ -104,7 +104,6 @@ public sealed class App : Application
 
         Usage.Changed += UpdateTray;
         Usage.Alert += (title, body) => tray.ShowAlert(title, body);
-        Usage.Connected += OnConnected;
         Theme.Changed += UpdateTray;
         SystemEvents.DisplaySettingsChanged += (_, _) => Dispatcher.InvokeAsync(UpdateTray);
         trayTimer.Tick += (_, _) => UpdateTray(); // keeps the tooltip's countdown and the faded state current
@@ -172,17 +171,6 @@ public sealed class App : Application
         StartupRegistration.Set(enabled);
         Settings.StartupChoiceMade = true;
         Settings.Save();
-    }
-
-    void OnConnected()
-    {
-        // Start with Windows is turned on after the first successful sign-in, unless the person chose already.
-        if (!Settings.StartupChoiceMade && !Usage.IsDemo)
-        {
-            StartupRegistration.Set(true);
-            Settings.StartupChoiceMade = true;
-            Settings.Save();
-        }
     }
 
     // ---- Flyout and menu ----

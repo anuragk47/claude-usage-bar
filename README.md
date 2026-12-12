@@ -528,7 +528,7 @@ Right-click the icon → **Settings…** (or the ⚙ button in the panel).
 | **Tray icon** | Gauge, Gauge with number or Number |
 | **Show weekly usage in the tooltip** | Adds your weekly % to the hover text. *(On by default)* |
 | **Notify me near the limit** | Off, **At 90%** *(default)*, or **At 75% and 90%**. A Windows notification for your session and weekly limits, once per limit. |
-| **Start with Windows** | Starts the app when you sign in to Windows. *(Turned on after you first connect; you can turn it off.)* |
+| **Start with Windows** | Starts the app when you sign in to Windows. *(Off by default — turn this on so it's always there)* |
 | **Check for updates automatically** | Downloads new versions in the background. *(On by default)* |
 
 ---
