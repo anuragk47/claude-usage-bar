@@ -29,7 +29,7 @@
     <string>https://github.com/anuragk47/claude-usage-bar/releases/latest/download/appcast.xml</string>
     <!-- Public half of the update signing key (the private half is the SPARKLE_PRIVATE_KEY secret). -->
     <key>SUPublicEDKey</key>
-    <string>REPLACE_WITH_SPARKLE_PUBLIC_KEY</string>
+    <string>qqRQ0dCfXWhPd1qGZa1fTfg+bh2rsQ11B0PLivBLet4=</string>
     <!-- Check once a day, without first asking whether to. -->
     <key>SUEnableAutomaticChecks</key>
     <true/>
