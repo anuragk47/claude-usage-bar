@@ -385,7 +385,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 ### 1. What you need
 
-- A PC running **Windows 11**. (It's built for Windows 11; Windows 10 version 2004 or later should work too, with a plainer, non-see-through panel.)
+- A PC running **Windows 11**. Windows 10 isn't supported.
 - A **paid Claude plan** (Pro, Max or Team) — these are the plans with session and weekly limits
 - About **2 minutes**. No administrator password is needed.
 
@@ -399,7 +399,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 <p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><b>⬇︎ Download ClaudeUsage-Setup.exe</b></a></p>
 
-It's one small download (a few MB) for every Windows 10 and 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
+It's one small download (a few MB) for every Windows 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
 
 <a name="win-run"></a>
 
