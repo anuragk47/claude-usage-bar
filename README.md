@@ -29,7 +29,8 @@ No more opening Claude → Settings → Usage every time. A small gauge sits nex
 - 🟠 **Warns you early** — turns amber at 75% and red at 90%
 - 🔔 **Notifications** before you hit the limit, so you're never cut off mid-task
 - 🪟 **Feels native on both** — a standard macOS menu like Battery or Wi-Fi; on Windows 11, a frosted-glass panel like the volume and Wi-Fi panels. Light and dark mode on both.
-- 🔒 **Private** — runs entirely on your computer and talks only to Anthropic
+- 🔒 **Private** — runs entirely on your computer and talks only to Anthropic (plus a daily update check with GitHub)
+- ✨ **Keeps itself up to date** — new versions install in a click on Mac and in the background on Windows
 
 > **Not an official Anthropic app.** It reads the same numbers you see on claude.ai → Settings → Usage, using endpoints Anthropic doesn't document. If Anthropic changes them, the app may stop working until it's updated.
 
@@ -218,6 +219,8 @@ Click the gauge to open the menu.
 - **Open Claude** — opens the Claude desktop app (or claude.ai if you don't have it)
 - **Usage Settings** — opens claude.ai's usage page
 - **Plans & Billing** — opens claude.ai's billing page, if you want to upgrade
+- **Update to …** — appears at the top when a new version is ready (see [Updating](#mac-updating))
+- **Check for Updates…** — check for a new version right now
 - **Quit Claude Usage** (⌘Q)
 
 ---
@@ -268,9 +271,10 @@ If you built it yourself, run `./build.sh` from the new source instead (builds f
 
 1. Click the gauge → **Quit Claude Usage**.
 2. Open **Finder → Applications** and drag **Claude Usage** to the Trash.
-3. *(Optional)* Remove its saved settings by pasting this into Terminal:
+3. *(Optional)* Remove its saved settings and any downloaded update by pasting this into Terminal:
    ```bash
    defaults delete com.anurag.claudeusagebar
+   rm -rf ~/Library/Caches/com.anurag.claudeusagebar
    ```
 4. *(Optional)* If you turned on Open at Login, check **System Settings → General → Login Items** and remove any leftover entry.
 
@@ -648,7 +652,7 @@ Right-click the icon → **Settings…** → **Open log folder**, and attach `cl
 
 **Windows:** the app lives in [`windows/`](windows): a WPF tray app on the .NET Framework 4.8 built into Windows, so the download stays a few MB (`windows/src/ClaudeUsage`), with the usage parsing, thresholds and polling schedule in a plain library (`windows/src/ClaudeUsage.Core`) checked by `dotnet run --project windows/tests/ClaudeUsage.Core.Checks`. `windows/build.ps1` builds the installer with [Velopack](https://velopack.io); `.github/workflows/release.yml` runs it on GitHub's Windows machines for each release.
 
-To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.0.1` and **Publish release** (or `git tag v1.0.1 && git push origin v1.0.1`). GitHub builds the .dmg and the Windows installers and attaches them to the release within a few minutes.
+To publish a new version: on GitHub, **Releases → Draft a new release**, create a tag like `v1.2.0` and **Publish release** (or `git tag v1.2.0 && git push origin v1.2.0`). GitHub builds the .dmg, its update feed (`appcast.xml`) and the Windows installer and attaches them to the release within a few minutes. Installed copies on both platforms pick the new version up by themselves. The Mac step needs the `SPARKLE_PRIVATE_KEY` secret (see Mac updates below).
 
 **Mac updates:** installed copies read `appcast.xml` from the latest release (`SUFeedURL` in `Info.plist`) and only install an update whose EdDSA signature matches `SUPublicEDKey`. The release workflow signs with the `SPARKLE_PRIVATE_KEY` secret and stops if it's missing or doesn't match the public key. To set up a fork: download [Sparkle](https://github.com/sparkle-project/Sparkle/releases), run `./bin/generate_keys` (prints the public key for `Info.plist`), then `./bin/generate_keys -x sparkle-key.txt` and paste that file's contents into a repository secret named `SPARKLE_PRIVATE_KEY`; delete the file afterwards. The key stays in your login keychain; losing it means installed copies can't update anymore.
 

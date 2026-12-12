@@ -1,5 +1,5 @@
-"""Draws the README's downloads badge: a cream pill with the app icon (its needle swings up and
-its eyes blink), the count, "& counting" and a twinkling sparkle.
+"""Draws the README's downloads badge: a cream pill with the app icon's dial (its needle swings up
+and its eyes blink), the count, "& counting" and a twinkling sparkle.
 
     python3 scripts/make-badge.py 1234 > downloads.svg
 
@@ -35,10 +35,9 @@ def width(text: str, size: float, bold: bool = False) -> float:
 
 
 ICON = """
-  <g transform="translate(6 5) scale({s}) translate(-100 -100)">
-    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
-    <rect x="100" y="100" width="824" height="412" rx="185" fill="url(#sheen)"/>
-    <circle cx="512" cy="512" r="320" fill="url(#dial)" stroke="#000" stroke-opacity="0.08" stroke-width="6"/>
+  <circle cx="{cx}" cy="20" r="{r_ring}" fill="#fff" stroke="#E7BFA6" stroke-width="1"/>
+  <g transform="translate({ox} {oy}) scale({s}) translate(-192 -192)">
+    <circle cx="512" cy="512" r="320" fill="url(#dial)"/>
     <path d="M262 527 A250 250 0 0 1 762 527" fill="none" stroke="url(#arc)" stroke-width="58" stroke-linecap="round"/>
     <g transform="rotate(14.4 512 527)">
       <rect x="499" y="337" width="26" height="203" rx="13" fill="#2b2233"/>
@@ -84,7 +83,9 @@ def badge(n: int) -> str:
     num = label(n)
     word = "download" if n == 1 else "downloads"
     h = 40
-    x = 46                                   # after the 30 px icon + padding
+    d = 28                                   # dial diameter
+    cx = 9 + d / 2                           # 9 px from the pill's left edge
+    x = round(cx + d / 2 + 9)                # text starts 9 px after the dial
     num_w = width(num, 19, bold=True)
     word_w = width(word, 14)
     tail = "& counting"
@@ -93,16 +94,14 @@ def badge(n: int) -> str:
     tail_x = word_x + word_w + 5
     sparkle_x = tail_x + tail_w + 14
     w = round(sparkle_x + 22)
-    s = round(30 / 824, 5)
+    s = round(d / 640, 5)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{num} {word}">
   <title>{num} {word}</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a07a"/><stop offset="1" stop-color="#d9643f"/></linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="dial" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbefe4"/></linearGradient>
     <linearGradient id="arc" x1="262" y1="0" x2="762" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5fcf8a"/><stop offset="0.5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - 0.5}" fill="#FFF5EC" stroke="#EBC6AF"/>{ICON.format(s=s, blink=BLINK, blink_shine=BLINK_SHINE)}
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - 0.5}" fill="#FFF5EC" stroke="#EBC6AF"/>{ICON.format(s=s, cx=cx, r_ring=d / 2 + 0.5, ox=cx - d / 2, oy=20 - d / 2, blink=BLINK, blink_shine=BLINK_SHINE)}
   <g font-family="{FONT}">
     <text x="{x}" y="27" font-size="19" font-weight="800" fill="{TERRACOTTA}" textLength="{num_w}" lengthAdjust="spacingAndGlyphs">{num}</text>
     <text x="{word_x}" y="26" font-size="14" font-weight="600" fill="{INK}" textLength="{word_w}" lengthAdjust="spacingAndGlyphs">{word}</text>
