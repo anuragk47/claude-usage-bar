@@ -25,6 +25,13 @@ No more opening Claude → Settings → Usage every time. A small gauge sits nex
 </p>
 <p align="center"><sub>On Mac: click the gauge for your session and weekly limits, with exactly when they reset · Options right in the menu</sub></p>
 
+<p align="center">
+  <img src="docs/images/win-panel-dark.png" height="400" alt="Windows 11: the frosted-glass panel in dark mode, above the gauge in the taskbar">
+  &nbsp;&nbsp;
+  <img src="docs/images/win-panel-light.png" height="400" alt="Windows 11: the same panel in light mode">
+</p>
+<p align="center"><sub>On Windows 11: a frosted-glass panel like Wi-Fi and volume, in dark or light mode</sub></p>
+
 - 🟢 **Always visible** — your current session (and, if you like, your weekly limit) next to the clock
 - 🟠 **Warns you early** — turns amber at 75% and red at 90%
 - 🔔 **Notifications** before you hit the limit, so you're never cut off mid-task
@@ -399,7 +406,7 @@ A small gauge sits in the notification area next to your clock and fills up as y
 
 <p align="center"><a href="https://github.com/anuragk47/claude-usage-bar/releases/latest/download/ClaudeUsage-Setup.exe"><b>⬇︎ Download ClaudeUsage-Setup.exe</b></a></p>
 
-It's one small download (a few MB) for every Windows 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
+It's one small download (about 12 MB, and about 3 MB once installed) for every Windows 11 PC, including ARM PCs such as Copilot+ PCs. It uses the .NET Framework that's built into Windows, so there's nothing else to install.
 
 <a name="win-run"></a>
 
@@ -410,6 +417,12 @@ Open **ClaudeUsage-Setup.exe** from your Downloads folder. Windows may stop it w
 > **Windows protected your PC** — Microsoft Defender SmartScreen prevented an unrecognized app from starting.
 
 This is expected. Click **More info**, then **Run anyway**.
+
+<p align="center">
+  <img src="docs/images/win-smartscreen.png" width="340" alt="Windows protected your PC — click More info">
+  &nbsp;
+  <img src="docs/images/win-smartscreen-runanyway.png" width="340" alt="After More info — click Run anyway">
+</p>
 
 > **Why the warning?** Windows warns about apps that aren't signed with a paid code-signing certificate. This free app is open source instead: you can read every line of code in this repo, and the installer is built from it automatically by GitHub.
 
@@ -423,11 +436,15 @@ The installer takes a few seconds. It installs for your Windows account only, ad
 
 The first time it opens, the Claude Usage panel appears in the bottom-right corner and asks you to connect. Pick **one** option — Claude Code, claude.ai and the Claude apps all share the same limits, so any of them shows the same numbers.
 
+<p align="center"><img src="docs/images/win-connect.png" width="380" alt="The connect panel: Sign in with claude.ai (recommended), Use Claude Code's sign-in, or Paste a session key"></p>
+
 #### Option A — Sign in with claude.ai *(recommended)*
 
 1. Click **Sign in with claude.ai**. A window opens with claude.ai's normal sign-in page.
 2. Sign in **with your email address** (Claude emails you a code or link).
 3. The window closes by itself when you're in, and the panel opens with your usage.
+
+<p align="center"><img src="docs/images/win-signin.png" width="320" alt="The Sign in to Claude window, showing claude.ai's sign-in page"></p>
 
 > **"Continue with Google" may not work** in this window — Google sometimes blocks sign-ins from windows inside apps. Use your email instead, or Option C.
 
@@ -486,21 +503,25 @@ Or simply click **^** and drag the gauge onto the taskbar next to the clock.
 | **Faded** | The numbers may be out of date: the sign-in expired, or the app couldn't check for over 15 minutes |
 | An **empty gauge with a dot** | Not connected yet — click it to connect |
 
-**Hover** over the icon for the exact numbers, for example *Claude · Session 78% (resets in 1 hr 48 min) · Week 34%*.
+**Hover** over the icon for the exact numbers:
+
+<p align="center"><img src="docs/images/win-tooltip.png" width="507" alt="Tooltip: Claude · Session 24% (resets in 4 hr 36 min) · Week 16%"></p>
 
 Prefer a number? Right-click → **Tray icon** and pick one of three styles:
 
-| Style | What it shows |
-|---|---|
-| **Gauge** *(default)* | The filling gauge. Easiest to read. |
-| **Gauge with number** | A smaller gauge with your session % underneath |
-| **Number** | Just your session % (shows **!** at the limit) |
+| Style | Looks like | What it shows |
+|---|---|---|
+| **Gauge** *(default)* | <img src="docs/images/win-icon-gauge.png" width="150" alt="Gauge icon in the taskbar"> | The filling gauge. Easiest to read. |
+| **Gauge with number** | <img src="docs/images/win-icon-gauge-number.png" width="150" alt="Gauge with 24 underneath"> | A smaller gauge with your session % underneath |
+| **Number** | <img src="docs/images/win-icon-number.png" width="150" alt="The number 24 in the taskbar"> | Just your session % (shows **!** at the limit) |
 
 The numbers are small at 100% display scaling; they're clearer at 125% and above (Settings → System → Display → Scale).
 
 #### The panel
 
 Click the gauge to open the panel. Click anywhere else, press **Esc** or click the gauge again to close it.
+
+<p align="center"><img src="docs/images/win-panel-dark.png" width="380" alt="The panel: current session 24%, resets in 4 hr 37 min; this week 16%, resets Thu 05:30"></p>
 
 - **Current session** — how much of your 5-hour session you've used, a bar, and when it resets ("Resets in 1 hr 48 min")
 - **This week** — your weekly limit across all models, with the day and time it resets ("Resets Thu, 9:30 AM"). If your plan has separate Opus or Sonnet limits, they're listed underneath.
@@ -511,6 +532,8 @@ Click the gauge to open the panel. Click anywhere else, press **Esc** or click t
 The panel is see-through (Windows' frosted-glass Acrylic) and follows your light or dark mode and accent colour. If you've turned off transparency effects or battery saver is on, it's solid instead — that's Windows' normal behaviour.
 
 #### The right-click menu
+
+<p align="center"><img src="docs/images/win-menu.png" width="400" alt="Right-click menu: Refresh now, Open usage on claude.ai, Tray icon styles, Start with Windows, Settings, Quit"></p>
 
 - **Refresh now** — check again right away
 - **Open usage on claude.ai** — opens claude.ai's usage page in your browser
@@ -531,6 +554,8 @@ You never need to refresh by hand. It checks every **2 minutes**, every **minute
 ### 6. Settings
 
 Right-click the icon → **Settings…** (or the ⚙ button in the panel).
+
+<p align="center"><img src="docs/images/win-settings.png" width="400" alt="The Settings window: tray icon style, tooltip, notifications, Start with Windows, updates"></p>
 
 | Setting | What it does |
 |---|---|
